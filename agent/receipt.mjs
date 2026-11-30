@@ -4,7 +4,13 @@
 // Vive aparte de on-event.mjs a propósito: ese fichero corre al importarse
 // (lee el entorno y procesa el evento), así que ningún test podía cargarlo.
 // Aquí no hay red ni variables de entorno, solo funciones puras.
-import { formatEther } from "viem";
+// Sin viem: los workflows Preflight y Watchdog importan este fichero y no instalan dependencias.
+const formatEther = (wei) => {
+  const n = BigInt(wei);
+  const digits = (n < 0n ? -n : n).toString().padStart(19, "0");
+  const frac = digits.slice(-18).replace(/0+$/, "");
+  return `${n < 0n ? "-" : ""}${digits.slice(0, -18)}${frac ? `.${frac}` : ""}`;
+};
 
 const SITE = "https://www.mergit.xyz";
 
